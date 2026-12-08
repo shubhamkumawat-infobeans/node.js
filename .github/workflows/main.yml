@@ -1,31 +1,51 @@
-name: Node.js CI
+
+name: Node.js CI Pipeline
 
 on:
   push:
     branches:
       - main
+
   pull_request:
     branches:
       - main
 
+  workflow_dispatch:
+
 jobs:
   build-and-test:
+    name: Build and Test Node.js Application
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout code
+      # Step 1: Checkout source code
+      - name: Checkout Code
         uses: actions/checkout@v4
 
+      # Step 2: Install Node.js
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
-          cache: npm
+          node-version: '22'
 
-      - name: Install dependencies
-        run: npm install
-      - name: Install dependencies
-        run: npm ci
+      # Step 3: Check Node and npm versions
+      - name: Check Environment
+        run: |
+          node --version
+          npm --version
 
-      - name: Run unit tests
+      # Step 4: Install dependencies
+      - name: Install Dependencies
+        run: npm install --no-audit --no-fund
+
+      # Step 5: Run unit tests
+      - name: Run Unit Tests
         run: npm test
+
+      # Step 6: Verify application starts
+      - name: Verify Application
+        run: node --check src/app.js
+
+      # Step 7: Build success message
+      - name: Build Completed
+        run: echo "Node.js application CI pipeline completed successfully!"
