@@ -1,8 +1,6 @@
 {
   "name": "nodejs-ci-demo",
   "version": "1.0.0",
-  "description": "Simple Node.js Express application with GitHub Actions CI",
-  "main": "src/app.js",
   "scripts": {
     "start": "node src/app.js",
     "test": "jest --runInBand"
